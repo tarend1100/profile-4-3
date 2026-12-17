@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>ศิรศัก คล้ายนาค (ต้า) | ประวัติส่วนตัว</title>
+<meta name="description" content="ประวัติส่วนตัวและผลงานของ ศิรศัก คล้ายนาค (ต้า) แผนกเทคโนโลยีสารสนเทศ วิทยาลัยเทคนิคตรัง">
+<style>
+/* ฟอนต์อยู่ในเครื่อง (IBM Plex, สัญญาอนุญาต OFL) ไม่โหลดจากเว็บนอก */
+@font-face{font-family:"Plex Thai";font-weight:400;font-display:swap;src:url(fonts/plex-thai-400.woff2) format("woff2")}
+@font-face{font-family:"Plex Thai";font-weight:600;font-display:swap;src:url(fonts/plex-thai-600.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";font-weight:400;font-display:swap;src:url(fonts/plex-mono-400.woff2) format("woff2")}
+
+:root{
+  --bg:#0c0f0e; --fg:#e8ece9; --mute:#93a09a; --line:#252d2a; --accent:#3ddc97; --accent-ink:#06130d;
+  --sans:"Plex Thai",system-ui,"Noto Sans Thai",sans-serif;
+  --mono:"Plex Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+  --pad:clamp(20px,5vw,56px);
+}
+:root[data-theme="light"]{
+  --bg:#f3f1ea; --fg:#141a17; --mute:#555e59; --line:#d6d3c8; --accent:#0a7a4d; --accent-ink:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.75 var(--sans);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono)}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;vertical-align:-.12em}
+
+/* แถบบน (ไม่ fixed เพื่อไม่ให้ต้องวาดซ้ำตอนเลื่อน) */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font:400 .8125rem/1 var(--mono);color:var(--mute)}
+.bar b{font-weight:400;color:var(--fg)}
+.btn{font:inherit;color:var(--fg);background:none;border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ส่วนหัว */
+.hero{padding:clamp(56px,10vw,128px) 0 clamp(48px,8vw,96px)}
+.eyebrow{font:400 .875rem/1.4 var(--mono);color:var(--accent);letter-spacing:.04em;margin-bottom:20px}
+h1{font:600 clamp(2.5rem,8.2vw,5.75rem)/1.2 var(--sans);letter-spacing:-.01em}
+h1 small{display:block;font:400 clamp(1.125rem,2.6vw,1.5rem)/1.5 var(--sans);color:var(--mute);margin-top:14px;letter-spacing:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;font:400 .875rem/1.5 var(--mono);color:var(--mute)}
+.meta span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:10px;vertical-align:.08em}
+
+/* หมวด: ป้ายซ้าย เนื้อหาขวา */
+section{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px clamp(24px,5vw,72px);padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+section>h2{font:400 .8125rem/1.6 var(--mono);color:var(--mute);letter-spacing:.04em;padding-top:.45em}
+section>h2 span{color:var(--accent);margin-right:10px}
+
+/* ประวัติ */
+dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr}
+dt,dd{padding:14px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);font-size:.9375rem}
+dd{font-weight:600}
+dl>*:nth-last-child(-n+2){border-bottom:0}
+.todo{font-weight:400;color:var(--mute);border-bottom:1px dashed var(--mute)}
+
+/* ทักษะ: ไม่ใช้ตัวเลขเปอร์เซ็นต์ที่ไม่มีหลักฐาน แสดงเฉพาะสิ่งที่ลงมือทำจริง */
+.skills{list-style:none}
+.skills li{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.skills li:last-child{border-bottom:0}
+.skills b{font-weight:600}
+.skills span{color:var(--mute);font-size:.9375rem}
+
+/* ผลงาน */
+.live{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;margin-bottom:28px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600}
+.live:hover{filter:brightness(1.08)}
+.live small{display:block;font:400 .8125rem/1.5 var(--mono);opacity:.85;margin-top:2px}
+.live .i{width:1.5em;height:1.5em;flex:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;list-style:none}
+.grid li:first-child{grid-column:1/-1}
+.shot{display:block;text-decoration:none;color:inherit;background:none;border:0;padding:0;font:inherit;text-align:left;width:100%;cursor:zoom-in}
+.shot .frame{display:block;border:1px solid var(--line);background:#000;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot:hover .frame,.shot:focus-visible .frame{border-color:var(--accent)}
+.shot .n{display:block;font:400 .75rem/1 var(--mono);color:var(--accent);margin:12px 0 4px}
+.shot b{display:block;font-weight:600;line-height:1.5}
+.shot em{display:block;font-style:normal;color:var(--mute);font-size:.9375rem;line-height:1.55}
+.note{color:var(--mute);font-size:.875rem;margin-top:24px}
+
+/* ไทม์ไลน์ */
+.tl{list-style:none;border-left:1px solid var(--line);margin-left:4px}
+.tl li{position:relative;padding:0 0 28px 28px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-5px;top:.62em;width:9px;height:9px;background:var(--bg);border:1px solid var(--mute)}
+.tl li.now::before{background:var(--accent);border-color:var(--accent)}
+.tl time{display:block;font:400 .8125rem/1.6 var(--mono);color:var(--mute)}
+.tl h3{font:600 1.0625rem/1.6 var(--sans)}
+.tl p{color:var(--mute);font-size:.9375rem}
+
+/* เส้นทางไฟล์ */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font:400 .9375rem/1.4 var(--mono);list-style:none}
+.flow li{border:1px solid var(--line);padding:10px 14px}
+.flow li.sep{border:0;padding:0;color:var(--accent)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:.875rem}
+footer code{font-family:var(--mono)}
+footer a{color:var(--fg)}
+
+/* ดูภาพขยาย (ไม่ใช้ blur) */
+#lb{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:rgba(5,7,6,.985)}
+#lb.open{display:flex}
+#lb img{max-width:min(1200px,100%);max-height:calc(100dvh - 150px);width:auto;height:auto;border:1px solid var(--line)}
+#lb p{color:#e8ece9;text-align:center;font-size:.9375rem;max-width:60ch}
+#lb p small{display:block;color:#93a09a}
+#lb .row{display:flex;gap:10px;align-items:center;color:#93a09a;font:400 .8125rem/1 var(--mono)}
+#lb .btn{color:#e8ece9;border-color:#3a4540;background:#0c0f0e}
+
+/* การเคลื่อนไหว: เฉพาะ opacity/transform ครั้งเดียวตอนเลื่อนมาถึง */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+.js .hero .rv{transition-duration:.6s}
+
+@media (max-width:760px){
+  section{grid-template-columns:1fr}
+  dl{grid-template-columns:1fr}
+  dt{padding:14px 0 0;border-bottom:0}
+  dd{padding:2px 0 14px}
+  dl>*:nth-last-child(2){border-bottom:0}
+  .skills li{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol></svg>
+
+<div class="wrap">
+  <div class="bar">
+    <span><b>tarend</b> / ใบงานที่ 4.3</span>
+    <button class="btn" id="theme" type="button" aria-label="สลับธีมมืดและสว่าง">ธีม: <span id="theme-l">มืด</span></button>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow rv">ประวัติส่วนตัว</p>
+    <h1 class="rv">ศิรศัก คล้ายนาค<small>ชื่อเล่น ต้า · แผนกเทคโนโลยีสารสนเทศ วิทยาลัยเทคนิคตรัง</small></h1>
+    <p class="meta rv"><span>กลุ่ม ทส.3</span></p>
+  </header>
+
+  <section class="rv" aria-labelledby="h1a">
+    <h2 id="h1a"><span>01</span>ประวัติส่วนตัว</h2>
+    <dl>
+      <dt>ชื่อ–สกุล</dt><dd>ศิรศัก คล้ายนาค</dd>
+      <dt>ชื่อเล่น</dt><dd>ต้า</dd>
+            <dt>กลุ่ม</dt><dd>ทส.3</dd>
+      <dt>แผนก</dt><dd>เทคโนโลยีสารสนเทศ</dd>
+      <dt>สถานศึกษา</dt><dd>วิทยาลัยเทคนิคตรัง</dd>
+      <dt>งานอดิเรก</dt><dd>ทำเว็บ AI Studio ของตัวเอง (tarend.online)</dd>
+    </dl>
+  </section>
+
+  <section class="rv" aria-labelledby="h2a">
+    <h2 id="h2a"><span>02</span>ทักษะที่ได้ลงมือทำ</h2>
+    <ul class="skills">
+      <li><b>Ubuntu / Linux</b><span>ติดตั้งและตั้งค่าเครื่องแม่ข่ายผ่านบรรทัดคำสั่ง (ใบงาน 4.2, 4.3)</span></li>
+      <li><b>Nginx</b><span>ตั้งค่า Web Server และเปิดหน้าเว็บจาก /var/www/html</span></li>
+      <li><b>vsftpd</b><span>ตั้งค่า FTP Server สร้างผู้ใช้ และอัปโหลดไฟล์ผ่าน FTP</span></li>
+      <li><b>Docker</b><span>รันเครื่องแม่ข่ายทดลองใน container ผูกพอร์ตเฉพาะเครื่องตัวเอง (127.0.0.1)</span></li>
+    </ul>
+  </section>
+
+  <section class="rv" aria-labelledby="h3a">
+    <h2 id="h3a"><span>03</span>ผลงาน</h2>
+    <div>
+      <a class="live" href="https://tarend.online" target="_blank" rel="noopener">
+        <span>เปิดเว็บจริง tarend.online<small>AI Studio · เว็บไซต์ที่ใช้งานได้จริงบนอินเทอร์เน็ต</small></span>
+        <svg class="i" aria-hidden="true"><use href="#ext"/></svg>
+      </a>
+      <ul class="grid" id="gallery">
+        <li><button class="shot" type="button" data-full="portfolio/01-tarend-online.webp" data-title="tarend.online · AI Studio" data-desc="หน้าแรกเว็บ “จากคำถามสู่ผลงาน”">
+          <span class="frame"><img src="portfolio/01-tarend-online-thumb.webp" alt="หน้าแรกเว็บ tarend.online AI Studio" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="n">01</span><b>tarend.online · AI Studio</b><em>หน้าแรกเว็บ “จากคำถามสู่ผลงาน”</em></button></li>
+        <li><button class="shot" type="button" data-full="portfolio/02-infographic.webp" data-title="อินโฟกราฟิกกราฟเส้น" data-desc="เปรียบเทียบโมเดล AI (ข้อมูลตัวอย่าง)">
+          <span class="frame"><img src="portfolio/02-infographic-thumb.webp" alt="อินโฟกราฟิกกราฟเส้นเปรียบเทียบโมเดล AI" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="n">02</span><b>อินโฟกราฟิกกราฟเส้น</b><em>เปรียบเทียบโมเดล AI (ข้อมูลตัวอย่าง)</em></button></li>
+        <li><button class="shot" type="button" data-full="portfolio/03-roblox.webp" data-title="เกมบน Roblox" data-desc="ยึดโซน สั่งการกองทัพ ใช้สกิลต่อสู้">
+          <span class="frame"><img src="portfolio/03-roblox-thumb.webp" alt="ภาพจากเกมบน Roblox ฉากยึดโซนและสั่งการกองทัพ" width="800" height="451" loading="lazy" decoding="async"></span>
+          <span class="n">03</span><b>เกมบน Roblox</b><em>ยึดโซน สั่งการกองทัพ ใช้สกิลต่อสู้</em></button></li>
+        <li><button class="shot" type="button" data-full="portfolio/04-voxel-glowfield.webp" data-title="เกมโลกบล็อก 3 มิติ · ทุ่งหิ่งห้อย" data-desc="สำรวจโลก เก็บของ และทำภารกิจ">
+          <span class="frame"><img src="portfolio/04-voxel-glowfield-thumb.webp" alt="ภาพจากเกมโลกบล็อก 3 มิติ ฉากทุ่งหิ่งห้อย" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="n">04</span><b>เกมโลกบล็อก 3 มิติ · ทุ่งหิ่งห้อย</b><em>สำรวจโลก เก็บของ และทำภารกิจ</em></button></li>
+        <li><button class="shot" type="button" data-full="portfolio/05-voxel-sand.webp" data-title="เกมโลกบล็อก 3 มิติ · หุบผาทรายร้องเพลง" data-desc="ผจญภัยพร้อมสัตว์เลี้ยงและดาบเพชร">
+          <span class="frame"><img src="portfolio/05-voxel-sand-thumb.webp" alt="ภาพจากเกมโลกบล็อก 3 มิติ ฉากหุบผาทรายร้องเพลง" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="n">05</span><b>เกมโลกบล็อก 3 มิติ · หุบผาทรายร้องเพลง</b><em>ผจญภัยพร้อมสัตว์เลี้ยงและดาบเพชร</em></button></li>
+      </ul>
+      <p class="note">กดที่ภาพเพื่อขยาย ใช้ปุ่มลูกศรซ้าย–ขวาเลื่อนดู และ Esc เพื่อปิด</p>
+    </div>
+  </section>
+
+  <section class="rv" aria-labelledby="h4a">
+    <h2 id="h4a"><span>04</span>เส้นทางการศึกษา</h2>
+    <ol class="tl">
+      <li><time>2567</time><h3>เริ่มเรียนที่วิทยาลัยเทคนิคตรัง</h3><p>แผนกเทคโนโลยีสารสนเทศ</p></li>
+      <li><time>ปัจจุบัน</time><h3>กลุ่ม ทส.3 แผนกเทคโนโลยีสารสนเทศ</h3><p>วิชาระบบปฏิบัติการเครื่องแม่ข่ายเบื้องต้น</p></li>
+      <li><time>ใบงานที่ 4.2</time><h3>ติดตั้ง Web Server และ FTP Server</h3><p>ติดตั้งและกำหนดค่า Nginx และ vsftpd บน Ubuntu</p></li>
+      <li class="now"><time>ใบงานที่ 4.3</time><h3>สร้างหน้าเว็บประวัติของตนเอง</h3><p>อัปโหลดผ่าน FTP ไปยัง Web Server ของตนเอง และแสดงผลลัพธ์ (หน้านี้)</p></li>
+    </ol>
+  </section>
+
+  <section class="rv" aria-labelledby="h5a">
+    <h2 id="h5a"><span>05</span>หน้านี้ทำงานอย่างไร</h2>
+    <ol class="flow">
+      <li>index.html</li><li class="sep" aria-hidden="true">FTP (vsftpd)</li><li>/var/www/html</li><li class="sep" aria-hidden="true">Nginx</li><li>Browser</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>ใบงานที่ 4.3 วิชาระบบปฏิบัติการเครื่องแม่ข่ายเบื้องต้น · เสิร์ฟด้วย <code>Nginx</code> บน Ubuntu 24.04 (Docker) · อัปโหลดผ่าน <code>vsftpd</code></span>
+    <a href="#top" id="to-top">กลับขึ้นด้านบน</a>
+  </footer>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="ดูภาพผลงาน" aria-hidden="true">
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <div class="row">
+    <button class="btn" id="lb-p" type="button">ก่อนหน้า</button>
+    <span id="lb-c"></span>
+    <button class="btn" id="lb-n" type="button">ถัดไป</button>
+    <button class="btn" id="lb-x" type="button">ปิด</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  /* ธีม: #light/#dark > ค่าที่เคยเลือก > ค่าของระบบ */
+  var tl=document.getElementById('theme-l'), saved=null;
+  try{saved=localStorage.getItem('theme43')}catch(e){}
+  var h=location.hash.replace('#','');
+  var theme=(h==='light'||h==='dark')?h:(saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+  function setTheme(t,keep){theme=t;root.setAttribute('data-theme',t);tl.textContent=t==='light'?'สว่าง':'มืด';
+    if(keep){try{localStorage.setItem('theme43',t)}catch(e){}}}
+  setTheme(theme,false);
+  document.getElementById('theme').addEventListener('click',function(){setTheme(theme==='dark'?'light':'dark',true)});
+  document.getElementById('to-top').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+  /* แสดงเนื้อหาตอนเลื่อนมาถึง (ครั้งเดียว ใช้ IntersectionObserver ไม่มี scroll listener) */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el,i){if(el.closest('.hero')){el.style.transitionDelay=(i*90)+'ms'}io.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+
+  /* ดูภาพขยาย */
+  var shots=[].slice.call(document.querySelectorAll('.shot')), lb=document.getElementById('lb'),
+      img=document.getElementById('lb-img'), cap=document.getElementById('lb-cap'), cnt=document.getElementById('lb-c'), cur=0, opener=null;
+  function show(i){cur=(i+shots.length)%shots.length;var s=shots[cur];img.src=s.dataset.full;img.alt=s.querySelector('img').alt;
+    cap.innerHTML='';var b=document.createElement('b');b.textContent=s.dataset.title;var sm=document.createElement('small');sm.textContent=s.dataset.desc;cap.appendChild(b);cap.appendChild(sm);
+    cnt.textContent=(cur+1)+' / '+shots.length}
+  function open(i,btn){opener=btn;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.getElementById('lb-x').focus()}
+  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');img.removeAttribute('src');if(opener)opener.focus()}
+  shots.forEach(function(s,i){s.addEventListener('click',function(){open(i,s)})});
+  document.getElementById('lb-x').addEventListener('click',close);
+  document.getElementById('lb-p').addEventListener('click',function(){show(cur-1)});
+  document.getElementById('lb-n').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+  var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1));x0=null},{passive:true});
+})();
+</script>
+</body>
+</html>
